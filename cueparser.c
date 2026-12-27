@@ -687,11 +687,6 @@ static void parse(struct CueParser* parser, struct CueFile* file, struct CueSche
                         parser->state = CUE_PARSER_START;
                         return;
                         break;
-                    case KW_CDI_2352:
-                        end_parse(parser, scheduler, "cuesheet TRACK type CDI_2352 not supported at the moment");
-                        parser->state = CUE_PARSER_START;
-                        return;
-                        break;
                     case KW_MODE1_2048:
                         end_parse(parser, scheduler, "cuesheet TRACK type MODE1_2048 not supported at the moment");
                         parser->state = CUE_PARSER_START;
@@ -706,6 +701,7 @@ static void parse(struct CueParser* parser, struct CueFile* file, struct CueSche
                         parser->state = CUE_PARSER_START;
                         return;
                         break;
+                    case KW_CDI_2352: /* the same sectors as MODE2/2352 */
                     case KW_MODE2_2352:
                         parser->disc->tracks[parser->currentTrack].trackType = TRACK_TYPE_DATA;
                         parser->state = CUE_PARSER_START;
